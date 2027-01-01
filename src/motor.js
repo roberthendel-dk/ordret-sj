@@ -1,5 +1,7 @@
 /* ---------- Udskrivning. Én optagelse ad gangen. Hver færdig bid gemmes, så arbejdet kan genoptages ---------- */
 let koer=null,vaagen=null;
+/* Til dansk er "Dansk" altid udgangspunktet. En anden model gælder kun den optagelse, den er valgt til */
+const modelTil=sprog=>modelFor(sprog,sprog=='da'?null:husk.hent('model',null)),anbefalet=sprog=>sprog=='da'?'dansk':'small';
 const modelFor=(sprog,valgt)=>{let m=valgt&&MODELLER[valgt];return m&&m.sprog.includes(sprog)?valgt:sprog=='da'?'dansk':'small'};
 let gpuSvar;const harGpu=()=>gpuSvar??=(async()=>{try{return!!await navigator.gpu?.requestAdapter()}catch{return false}})();
 async function holdVaagen(til){try{if(til&&!vaagen)vaagen=await navigator.wakeLock?.request('screen');if(!til){await vaagen?.release();vaagen=null}}catch{}}

@@ -1,6 +1,6 @@
 'use strict';
 /* ---------- Små hjælpere ---------- */
-const VERSION='1.0';
+const VERSION='1.1';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const klem=(x,a,b)=>Math.max(a,Math.min(b,x));

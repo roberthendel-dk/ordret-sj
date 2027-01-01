@@ -18,6 +18,11 @@ const mellem=(ord,fra,til)=>ord.filter(o=>{let m=(o.fra+o.til)/2;return m>=fra-.
 function forskel(a,b){let n=a.length,m=b.length,i=0,ud=[];if(n*m>4e6)return[...a.map(w=>['-',w]),...b.map(w=>['+',w])];let L=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let x=n-1;x>=0;x--)for(let y=m-1;y>=0;y--)L[x][y]=a[x]==b[y]?L[x+1][y+1]+1:Math.max(L[x+1][y],L[x][y+1]);
   let j=0;while(i<n||j<m)if(i<n&&j<m&&a[i]==b[j]){ud.push(['=',a[i++]]);j++}else if(j>=m||i<n&&L[i+1][j]>=L[i][j+1])ud.push(['-',a[i++]]);else ud.push(['+',b[j++]]);return ud}
 
+/* Forskelle mellem to modellers tekst. Store bogstaver og tegnsætning tæller ikke */
+function forskelLoes(a,b){let k=w=>ren(w).toLowerCase()||w,i=0,j=0;return forskel(a.map(k),b.map(k)).map(([t])=>t=='-'?[t,a[i++]]:t=='+'?[t,b[j++]]:(i++,[t,b[j++]]))}
+/* Fordeler alle ord på afsnit efter tid, så intet falder ud mellem to afsnit */
+function fordelOrd(ord,afs){let ud=afs.map(()=>[]),k=0;for(let o of ord){let m=(o.fra+o.til)/2;while(k<afs.length-1&&m>(afs[k].til+afs[k+1].fra)/2)k++;ud[k]?.push(o.w)}return ud}
+
 /* ---------- Talere ---------- */
 /* Giver hvert ord den taler, der taler midt i ordet. Meget korte skift regnes for støj. Afsnit deles, hvor taleren skifter */
 function fordelTalere(afs,stk,idAf){

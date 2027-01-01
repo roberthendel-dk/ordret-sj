@@ -9,8 +9,8 @@ def ok(n, v, x=''): res.append((n, bool(v))); print('OK  ' if v else 'FEJL', n, 
 def hent(g, f):
     with g.expect_download(timeout=60000) as d: f()
     return Path(d.value.path()).read_bytes(), d.value.suggested_filename
-def ny(b, u, **k):
-    c = b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True, **k); g = c.new_page(); g.net = []; g.fejl = []
+def ny(b, u, fast=None):
+    c = fast or b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True); g = c.new_page(); g.net = []; g.fejl = []
     c.on('request', lambda r: g.net.append(r.url)); g.on('pageerror', lambda e: g.fejl.append(str(e))); g.on('console', lambda m: g.fejl.append(m.text) if m.type == 'error' else None)
     g.goto(u+'/SJ/ordret/'); vent(g, 'crossOriginIsolated&&navigator.serviceWorker.controller'); return g
 def skriv(g, fil, tal=False):
@@ -109,6 +109,17 @@ with sync_playwright() as p:
     g.click('#optagknap'); g.click('#rstart'); g.wait_for_timeout(5000); g.reload(); g.wait_for_timeout(1500); ok('afbrudt optagelse tilbydes', 'blev ikke gjort færdig' in g.inner_text('#msg')); g.click('#msg button:has-text("Hent den frem")'); vent(g, 'P?.lyd', 20); ok('afbrudt optagelse reddes', g.evaluate('P.fil.varighed') > 2, g.evaluate('P.fil.varighed'))
     # Kø
     g.evaluate('lukProjekt()'); g.evaluate('koe=[]'); g.set_input_files('#fil', [str(T/'f.mp3'), str(T/'f.ogg')]); vent(g, 'koe.length==2'); g.click('#koestart'); vent(g, 'koe.every(p=>p.faerdig)&&!koer', 90); ok('køen skriver alle ud', True)
+    # Modelvalg og ny udskrift
+    hoved = g; g = ny(None, u, fast=p.chromium.launch_persistent_context(tempfile.mkdtemp(), executable_path=CHROME, viewport={'width': 1440, 'height': 900}, accept_downloads=True)); g.evaluate(LAEG, ['dansk', 'small']); g.evaluate("lukProjekt()"); g.set_input_files('#fil', str(T/'kort.wav')); vent(g, "$('go')"); ok('modelvalget ligger fremme, og dansk er valgt', g.is_visible('[data-m=dansk][aria-pressed=true]') and g.is_visible('[data-m=small]') and 'mange fejl på dansk' in g.inner_text('[data-m=small]'), g.inner_text('.valg'))
+    g.select_option('#sprog', 'en'); g.wait_for_timeout(400); ok('engelsk giver andre modeller', g.locator('[data-m=dansk]').count() == 0 and g.is_visible('[data-m=base]')); g.select_option('#sprog', 'da'); g.wait_for_timeout(400); ok('tilbage til dansk vælger den danske', g.is_visible('[data-m=dansk][aria-pressed=true]')); g.click('#go'); vent(g, 'P.faerdig&&!koer', 60)
+    g.evaluate("aendr(P,()=>skift(P,P.afs[0].id,{ord:justerOrd(P.afs[0].ord,'MIT '+tekstAf(P.afs[0].ord),0,9)}));citatFra([[P.afs[1],0,4]])"); g.wait_for_timeout(700); gl = g.evaluate('P.id'); F0 = g.evaluate(ALT); g.click('#hfaner [data-p=om]'); g.click('#oigen'); vent(g, f"P.id!='{gl}'&&$('go')"); ok('skriv ud igen giver et nyt projekt', g.evaluate("P.navn") == 'kort (ny udskrift)' and g.evaluate("P.fil.varighed>50&&!P.afs.length")); g.click('[data-m=small]'); g.wait_for_timeout(300); g.click('#go'); vent(g, 'P.faerdig&&!koer', 200)
+    g.click('[data-u=sam]'); g.select_option('#samv', 'forrige'); g.wait_for_timeout(200); ok('sammenlign de to modeller', g.locator('#tekst del').count() > 2 and 'MIT' in g.inner_text('#tekst'), g.inner_text('.boks p')); z2, _ = hent(g, lambda: g.evaluate('void gemZip(P)')); (tmp/'f.zip').write_bytes(z2); f1 = g.evaluate('JSON.stringify(P.forrige)'); x = g.evaluate('P.id'); g.set_input_files('#zipfil', str(tmp/'f.zip')); vent(g, f"P.id!='{x}'"); ok('forrige udskrift følger med i ZIP', g.evaluate('JSON.stringify(P.forrige)') == f1)
+    g.evaluate("husk.gem('sam','arb')"); g.reload(); vent(g, "$('alle')"); g.evaluate(f"hentProjekt('{gl}')"); vent(g, 'P?.lyd'); ok('den gamle udskrift og citaterne er urørt', g.evaluate(ALT) == F0); g.evaluate('lukProjekt()'); g.set_input_files('#fil', str(T/'kort.wav')); vent(g, "$('go')"); ok('dansk er stadig standard bagefter', g.evaluate('P.model') == 'dansk')
+    # Print og PDF
+    g.evaluate(f"hentProjekt('{gl}')"); vent(g, 'P?.lyd&&P.afs.length'); g.click('#printk'); pd, pn = hent(g, lambda: g.click('.svaev button:nth-child(2)')); t = re.sub(r'\s+', ' ', ' '.join(q.extract_text() for q in pypdf.PdfReader(io.BytesIO(pd)).pages)); ok('hurtig PDF har kun selve teksten', 'MIT' in t and 'kæmpeskildpadden' in t and '00:00:' in t and 'Citater' not in t, pn)
+    g.evaluate("window.print=()=>window.PR=1"); g.click('#printk'); g.click('.svaev button:nth-child(1)'); ok('print åbner browserens printdialog', g.evaluate('window.PR') == 1)
+    g.evaluate("P.afs=Array.from({length:60},(_,i)=>({...P.afs[i%P.afs.length],id:'x'+i}));fyldPrint()"); pr = g.pdf(prefer_css_page_size=True); Path('/tmp/print.pdf').write_bytes(pr); q = pypdf.PdfReader(io.BytesIO(pr)); t = ' '.join(x.extract_text() for x in q.pages); ok('print fylder flere sider og har ingen knapper med', len(q.pages) > 2 and 'Indstillinger' not in t and 'Eksport' not in t and len(re.findall(r'00:?00:?\d\d', t)) >= 60 and 'ikke angivet' not in t, f'{len(q.pages)} sider')
+    ok('ingen netkald eller fejl ved modelvalg og print', not [x for x in g.net if not x.startswith((u, 'blob:', 'data:'))] and not g.fejl, g.fejl[:3]); g.context.close(); g = hoved
     # Fortrolig tilstand og netværk
     ude = [x for x in g.net if not x.startswith((u, 'blob:', 'data:'))]; ok('ingen netkald ud af huset i hele forløbet', not ude, ude[:3])
     n = g.evaluate("lager.liste().then(l=>l.length)"); g.click('#hemmelig'); g.click('#dlg .hoved'); g.wait_for_timeout(500); ok('fortrolig tilstand vises', g.is_visible('#hemmeligbar')); g.net.clear(); g.set_input_files('#fil', str(T/'kort.wav')); vent(g, "$('go')"); g.click('#go'); vent(g, 'P.faerdig&&!koer', 60); g.evaluate("aendr(P,()=>{});P.noter='hemmeligt'"); g.wait_for_timeout(900)
