@@ -21,6 +21,13 @@ Søsterværktøj til [TEKSTRENS](https://github.com/roberthendel-dk/tjektekst), 
 
 Appen kan ikke bruges ved at dobbeltklikke på `index.html`. Den skal ligge på en hjemmeside.
 
+**SJ-værktøjerne på tools.roberthendel.dk/SJ/**
+1. Kør `python3 tools/byg.py --sj`. Udgaven ligger i `dist/SJ/ordret`.
+2. Upload indholdet til `/SJ/ordret/`.
+3. ORDRET skal stå på listen i den fælles `/SJ/nav.js`, som ikke ligger i dette repo.
+
+Den er ens med GitHub-udgaven, men har den fælles navigation. Her hedder knappen til højre panel "Sidepanel", og Alt+K skifter værktøj, når du ikke skriver i teksten. `NAV=nav.js python3 tests/test_sj.py` prøver den.
+
 **Som program på computeren:** Åbn siden i Chrome eller Edge, og tryk på installér-ikonet i adresselinjen.
 
 ## Byg og test

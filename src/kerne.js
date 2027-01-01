@@ -1,6 +1,8 @@
 'use strict';
 /* ---------- Små hjælpere ---------- */
 const VERSION='1.1';
+/* Udgaven til tools.roberthendel.dk/SJ/ har den fælles navigation. tools/byg.py sætter klassen sj på siden */
+const SJ=document.body.classList.contains('sj');
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const klem=(x,a,b)=>Math.max(a,Math.min(b,x));

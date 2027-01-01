@@ -97,6 +97,9 @@ Se dem under Indstillinger. De vigtigste virker, mens du skriver: Esc afspiller 
 - **Browseren kan slette data**, fx hvis der mangler plads. Gem en sikkerhedskopi under "Om". Den indeholder også lyden, så pas på den.
 - Andre, der bruger din bruger på computeren, kan åbne projekterne.
 
+- Projekterne hører til den adresse, appen ligger på. Flytter du adresse, skal du tage dem med som ZIP og ordbogen som tekstfil.
+- Andre værktøjer på samme domæne kan teknisk set læse de samme browserdata. Læg kun værktøjer dér, som du stoler på.
+
 **Fortrolig tilstand:** Nyt arbejde ligger kun i hukommelsen, ordbogen kan ikke ændres, og appen bruger ikke nettet. Hent modellen først. Browseren og computeren kan stadig lægge midlertidige filer på disken.
 
 **Sletning** fjerner data fra browseren. Det er ikke en garanti for, at de aldrig kan gendannes. Filer i Overførsler, sikkerhedskopier og originalfilen bliver ikke slettet. Udvidelser i browseren kan læse det, der står på siden.

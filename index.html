@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-O8tANtTiDbnpZbxFTFvhAWb9aXSBMcRqULDN3bunOBs=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; manifest-src 'self'; connect-src 'self' blob: https://huggingface.co https://*.huggingface.co https://*.hf.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yyS3xMhgM5CIc7ccaDBVn4OOyDDHS2HwWhbDRMMLGwg=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; manifest-src 'self'; connect-src 'self' blob: https://huggingface.co https://*.huggingface.co https://*.hf.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#231f20">
@@ -59,6 +59,9 @@ dl{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:6px 14px;margi
 dialog{border:none;border-radius:12px;width:min(600px,95%);max-height:90vh;background:var(--panel);color:var(--sort);padding:20px}dialog::backdrop{background:#231f2099}dialog .to{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--kant);vertical-align:top}kbd{font:600 12px ui-monospace,monospace;border:1px solid var(--kant);border-radius:5px;padding:2px 6px;background:var(--felt);white-space:nowrap}
 @media(max-width:1100px){#krop,.ingenv #krop{grid-template-columns:minmax(0,1fr)!important;position:relative}#menu{display:block}#panelv{display:none}#venstre,#hoejre{position:absolute;z-index:20;top:0;bottom:0;box-shadow:0 8px 24px #231f2033}#venstre{left:0;width:250px;display:none}.visv #venstre{display:flex!important}#hoejre{right:0;width:min(340px,100%)}}
 @media(max-width:730px){header small,#gemt,#afspiller label{display:none}header{padding:9px 10px;gap:6px}header strong{margin-right:auto}input:not([type=checkbox],[type=range]),select,textarea,#linje input,#linje select{font-size:16px!important}.rul{padding:10px}.slip{padding:30px 14px}#linje,#soegmere{padding:8px 10px}#linje .hul{margin-left:0}dl{grid-template-columns:1fr;gap:1px}dd{margin-bottom:7px}.proj{flex-wrap:wrap}.af{padding:6px 4px}#afspiller{padding:6px 10px}dialog .to{grid-template-columns:1fr}#msg{margin:8px 10px 0}}
+/* Plads til den fælles knap nederst til højre i SJ-udgaven */
+.sj #afspiller{padding-bottom:14px}.sj #afspiller>.rk{min-height:56px;padding-right:146px}.sj .rul,.sj #hind{padding-bottom:84px}
+@media(max-width:639px){.sj #afspiller>.rk{min-height:48px;padding-right:0}.sj #afspiller>.rk>.rk{order:9;padding-right:60px;min-height:48px;width:100%}}
 #print{display:none}@media print{@page{size:A4;margin:20mm 20mm 18mm}html,body{height:auto;overflow:visible;display:block;background:#fff;color:#231f20}body>*:not(#print){display:none!important}#print{display:block;font-size:11pt;line-height:1.5;font-variant-ligatures:none;font-feature-settings:"calt" 0}#print h1{font-size:18pt;letter-spacing:-.3px;margin:0 0 4pt}#print h2{font-size:13pt;margin:14pt 0 6pt;break-after:avoid}#print p{font-size:11pt;line-height:1.5;color:#231f20;margin:0 0 9pt;orphans:2;widows:2;overflow-wrap:anywhere;white-space:pre-line}#print .hv{font-size:9.5pt;font-weight:600;color:#5f5852;margin:0;break-after:avoid}#print .adv{font-size:10pt;color:#5f5852}}
 @media(prefers-reduced-motion:no-preference){#hoejre,#venstre{scroll-behavior:smooth}}
 </style>
@@ -94,6 +97,8 @@ dialog{border:none;border-radius:12px;width:min(600px,95%);max-height:90vh;backg
 <script>'use strict';
 /* ---------- Små hjælpere ---------- */
 const VERSION='1.1';
+/* Udgaven til tools.roberthendel.dk/SJ/ har den fælles navigation. tools/byg.py sætter klassen sj på siden */
+const SJ=document.body.classList.contains('sj');
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -598,12 +603,12 @@ $('sloejfe').onmousedown=e=>e.preventDefault();$('sloejfe').onclick=()=>{if(sloe
 $('fart').oninput=e=>{L.playbackRate=L.defaultPlaybackRate=+e.target.value;$('farttal').textContent=(+e.target.value).toString().replace('.',',')};$('styrke').oninput=e=>L.volume=+e.target.value;
 
 /* ---------- Genveje. Med ⌥ eller Alt virker de også, mens man skriver ---------- */
-const GENVEJE=[['Esc','Afspil eller pause, også mens du skriver'],[ALT+'J',  'Fem sekunder tilbage'],[ALT+'K','Afspil eller pause'],[ALT+'L','Fem sekunder frem'],[ALT+'1-9','Vælg taler for afsnittet'],[ALT+'0','Fjern taler fra afsnittet'],[ALT+'C','Gem det markerede som citat'],[ALT+'M','Markér afsnittet'],[ALT+'I','Indsæt fx [Utydeligt]'],[ALT+'G','Gentag stykket'],[ALT+'S','Søg'],[ALT+'B','Skjul eller vis begge sider'],['Enter','Del afsnittet'],['Slet tilbage i starten','Læg sammen med det forrige'],[CMD+'Z','Fortryd'],['Mellemrum, pile, 1-9','Det samme uden '+(MAC?'⌥':'Alt')+', når du ikke skriver']];
-document.addEventListener('keydown',e=>{if($('dlg').open||document.querySelector('.svaev'))return;let felt=e.target.closest?.('input:not([type=checkbox],[type=range]),textarea,select'),tx=e.target.closest?.('.tx[contenteditable]'),mod=MAC?e.metaKey:e.ctrlKey,alt=e.altKey&&!e.ctrlKey&&!e.metaKey,K=e.code;
+const GENVEJE=[['Esc','Afspil eller pause, også mens du skriver'],[ALT+'J',  'Fem sekunder tilbage'],...(SJ?[[ALT+'K','Skift værktøj. Afspil eller pause, mens du skriver']]:[[ALT+'K','Afspil eller pause']]),[ALT+'L','Fem sekunder frem'],[ALT+'1-9','Vælg taler for afsnittet'],[ALT+'0','Fjern taler fra afsnittet'],[ALT+'C','Gem det markerede som citat'],[ALT+'M','Markér afsnittet'],[ALT+'I','Indsæt fx [Utydeligt]'],[ALT+'G','Gentag stykket'],[ALT+'S','Søg'],[ALT+'B','Skjul eller vis begge sider'],['Enter','Del afsnittet'],['Slet tilbage i starten','Læg sammen med det forrige'],[CMD+'Z','Fortryd'],['Mellemrum, pile, 1-9','Det samme uden '+(MAC?'⌥':'Alt')+', når du ikke skriver']];
+document.addEventListener('keydown',e=>{if(e.target.closest?.('#sj-nav')||$('dlg').open||document.querySelector('.svaev'))return;let felt=e.target.closest?.('input:not([type=checkbox],[type=range]),textarea,select'),tx=e.target.closest?.('.tx[contenteditable]'),mod=MAC?e.metaKey:e.ctrlKey,alt=e.altKey&&!e.ctrlKey&&!e.metaKey,K=e.code;
   if(mod&&!e.altKey&&/^Key[ZY]$/.test(K)&&!felt){e.preventDefault();if(!P)return;let id=tx?.closest('.af').dataset.id,n=tx&&markoer(tx);tilbage(e.shiftKey||K=='KeyY');let x=id&&elAf(id)?.querySelector('.tx');if(x)saetMarkoer(x,n??0);return}
   if(!P)return;if(e.key=='Escape'&&!felt){e.preventDefault();return spilPause()}let ids=()=>valgteAf.size?[...valgteAf]:[tx?.closest('.af').dataset.id||nuAf].filter(Boolean),tal=/^(Digit|Numpad)(\d)$/.exec(K),fri=!felt&&!tx&&!e.altKey&&!e.ctrlKey&&!e.metaKey;
   if(tal&&(alt||fri&&!e.shiftKey)&&udg=='arb'&&P.afs.length){let i=+tal[2],l=ids();if(!l.length)return;e.preventDefault();if(i==0)return saetTaler(l,null);if(P.talere[i-1])saetTaler(l,P.talere[i-1].id);else if(i==P.talere.length+1)saetTaler(l,'ny');else return;let x=tx&&elAf(l[0])?.querySelector('.tx');if(x)saetMarkoer(x,x.textContent.length);return}
-  if(alt){let f={KeyJ:()=>spring(-5),KeyK:spilPause,KeyL:()=>spring(5),KeyC:gemUdvalg,KeyG:()=>$('sloejfe').click(),KeyS:()=>$('q')?.focus(),KeyI:()=>$('indsaet')&&indsaetMenu($('indsaet')),KeyB:()=>{let v=!(husk.hent('panelv',true)||husk.hent('panelh',true));husk.gem('panelv',v);husk.gem('panelh',v);visFane();boelge()},KeyM:()=>{let l=ids();if(l.length){aendr(P,()=>P.afs=P.afs.map(a=>l.includes(a.id)?{...a,mk:!a.mk}:a));let n=tx&&markoer(tx);opdater(l);if(tx){let x=elAf(l[0]).querySelector('.tx');saetMarkoer(x,n||0)}}}}[K];if(f){e.preventDefault();f()}return}
+  if(alt){if(SJ&&K=='KeyK'&&!tx)return;let f={KeyJ:()=>spring(-5),KeyK:spilPause,KeyL:()=>spring(5),KeyC:gemUdvalg,KeyG:()=>$('sloejfe').click(),KeyS:()=>$('q')?.focus(),KeyI:()=>$('indsaet')&&indsaetMenu($('indsaet')),KeyB:()=>{let v=!(husk.hent('panelv',true)||husk.hent('panelh',true));husk.gem('panelv',v);husk.gem('panelh',v);visFane();boelge()},KeyM:()=>{let l=ids();if(l.length){aendr(P,()=>P.afs=P.afs.map(a=>l.includes(a.id)?{...a,mk:!a.mk}:a));let n=tx&&markoer(tx);opdater(l);if(tx){let x=elAf(l[0]).querySelector('.tx');saetMarkoer(x,n||0)}}}}[K];if(f){e.preventDefault();f()}return}
   if(fri&&!e.target.closest?.('button,summary,a,[type=range],[type=checkbox]')){if(K=='Space'){e.preventDefault();spilPause()}if(K=='ArrowLeft'){e.preventDefault();spring(e.shiftKey?-10:-5)}if(K=='ArrowRight'){e.preventDefault();spring(e.shiftKey?10:5)}}});
 
 /* ---------- Arkiv, ordbog og indstillinger ---------- */
@@ -650,6 +655,7 @@ $('nyt').onclick=()=>{lukProjekt();document.body.classList.remove('visv')};$('op
 $('menu').onclick=()=>document.body.classList.toggle('visv');for(let k of['panelv','panelh'])$(k).onclick=()=>{husk.gem(k,!husk.hent(k,true));visFane();boelge()};$('midte').addEventListener('pointerdown',()=>{document.body.classList.remove('visv')});
 let traek=0;addEventListener('dragenter',e=>{if([...e.dataTransfer.types].includes('Files')){traek++;document.body.classList.add('traek')}});addEventListener('dragleave',()=>{if(--traek<=0){traek=0;document.body.classList.remove('traek')}});addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();traek=0;document.body.classList.remove('traek');if(rec)return besked('Stop optagelsen først.');let f=[...e.dataTransfer.files];if(f.length)importer(f)});
 addEventListener('beforeunload',e=>{if(rec||koer||hemmelig&&(P||koe.length))e.preventDefault()});addEventListener('pagehide',()=>{if(P&&!P.hemmelig)lager.gem(P).catch(()=>{})});
+if(SJ){$('panelh').textContent='Sidepanel';if(innerWidth<640)$('sjnav').dataset.label='false'}
 if(innerWidth<=1100)husk.gem('panelh',false);$('version').textContent='Udviklet af RH - version '+VERSION;$('lokalt').textContent='Din lyd og tekst bliver på din computer.';tema();tegn();startSW();redOptagelser();
 </script>
 </body>
