@@ -58,11 +58,13 @@ function ordbogForslag(afs,ordbog,nej={}){
   let O=ordbog.map(x=>x.trim()).filter(x=>x.length>2).map(x=>({x,k:x.split(/\s+/).length,l:lydnaer(x)})),kendt=new Set(O.map(o=>o.x)),led=new Set(O.flatMap(o=>o.x.split(/\s+/))),ud=new Map();if(!O.length)return[];let Kmax=Math.max(...O.map(o=>o.k));
   let V=new Map();for(let a of afs){let L=a.ord.map(o=>ren(o.w));for(let i=0;i<L.length;i++)for(let n=1;n<=Kmax+1&&i+n<=L.length;n++){if(n>1&&/[.,?!]$/.test(a.ord[i+n-2].w))break;let s=L.slice(i,i+n).join(' ');if(!s)continue;let v=V.get(s);if(!v)V.set(s,v={s,n,l:lydnaer(s),p:1,hv:[]});v.hv.push([a.id,i,n]);v.p=Math.min(v.p,...a.ord.slice(i,i+n).map(o=>o.p??1))}}
   for(let v of V.values()){if(kendt.has(v.s)||v.l.length<3)continue;let gen=/s$/.test(v.s)&&kendt.has(v.s.slice(0,-1));if(gen)continue;let b=null;
-    for(let o of O){if(v.n>o.k+1||v.n<o.k-1)continue;let max=Math.floor(Math.max(o.l.length,v.l.length)*.26);if(!max&&o.l!=v.l)continue;let d=afstand(v.l,o.l,max);if(d==99)continue;if(v.n==1&&led.has(v.s))continue;
-      let stor=/^[A-ZÆØÅ]/.test(v.s);if(d&&!(stor||v.p<.6||o.l.length>=9))continue;if(d&&v.n!=o.k&&d>1)continue;if(!b||d<b.d||d==b.d&&Math.abs(v.n-o.k)<Math.abs(b.n-o.k))b={d,o,n:v.n,k:o.k}}
-    if(b&&!nej[v.s+'→'+b.o.x])ud.set(v.s,{fra:v.s,til:b.o.x,hv:v.hv,d:b.d})}
+    for(let o of O){if(v.n>o.k+1||v.n<o.k-1)continue;let max=Math.floor(Math.max(o.l.length,v.l.length)*.26);if(!max&&o.l!=v.l)continue;let d=afstand(v.l,o.l,max),s='';/* Ejefald bevares: Nestveds bliver til Næstveds */if(/s$/i.test(v.s)&&!/s$/i.test(o.x)){let e=afstand(lydnaer(v.s.slice(0,-1)),o.l,max);if(e<d||e==0){d=e;s='s'}}if(d==99)continue;if(v.n==1&&led.has(v.s))continue;
+      let stor=/^[A-ZÆØÅ]/.test(v.s);if(d&&!(stor||v.p<.6||o.l.length>=9))continue;if(d&&v.n!=o.k&&d>1)continue;if(!b||d<b.d||d==b.d&&Math.abs(v.n-o.k)<Math.abs(b.n-o.k))b={d,o,n:v.n,k:o.k,s}}
+    if(b&&v.s!=b.o.x+b.s&&!nej[v.s+'→'+b.o.x+b.s])ud.set(v.s,{fra:v.s,til:b.o.x+b.s,hv:v.hv,d:b.d,taet:b.d==0||b.n==b.k&&b.d/b.o.l.length<=.17})}
   /* Dækker to forslag de samme ord, vinder det, der ligner mest */
   let taget=new Set();return[...ud.values()].sort((a,b)=>a.d-b.d||b.fra.length-a.fra.length).map(f=>({...f,hv:f.hv.filter(([id,i,n])=>{for(let k=i;k<i+n;k++)if(taget.has(id+k))return false;for(let k=i;k<i+n;k++)taget.add(id+k);return true})})).filter(f=>f.hv.length)}
+/* Retter alle steder fra de godkendte forslag. Hvert sted kontrolleres igen, og der rettes bagfra, så pladserne passer */
+function brugForslag(afs,F){let pr=new Map(),n=0;for(let f of F)for(let[id,i,k]of f.hv){if(!pr.has(id))pr.set(id,[]);pr.get(id).push([i,k,f])}return{afs:afs.map(a=>{let l=pr.get(a.id);if(!l)return a;let ord=a.ord;for(let[i,k,f]of l.sort((x,y)=>y[0]-x[0]))if(ord.slice(i,i+k).map(o=>ren(o.w)).join(' ')==f.fra){ord=skiftOrd(ord,i,k,f.til);n++}return{...a,ord}}),antal:n}}
 /* Erstatter ord i til i+n og bevarer tegnsætning omkring */
 function skiftOrd(ord,i,n,ny){let a=ord[i],b=ord[i+n-1],for_=a.w.match(/^["'(\[]*/)[0],eft=b.w.match(/[.,;:?!"')\]…]*$/)[0],t=ny.split(/\s+/),d=(b.til-a.fra)/t.length;return[...ord.slice(0,i),...t.map((w,k)=>({w:(k?'':for_)+w+(k==t.length-1?eft:''),fra:n==t.length?ord[i+k].fra:a.fra+d*k,til:n==t.length?ord[i+k].til:a.fra+d*(k+1)})),...ord.slice(i+n)]}
 

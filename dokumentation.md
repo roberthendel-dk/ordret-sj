@@ -1,4 +1,4 @@
-# Dokumentation til ORDRET 1.3
+# Dokumentation til ORDRET 1.4
 
 [Åbn ORDRET](index.html)
 
@@ -14,6 +14,11 @@ Installationen står i [README](README.md).
 6. Tryk "Print/PDF", hvis du kun vil have teksten på papir eller som PDF. Tryk "Eksportér" for Word, undertekster og andre formater.
 
 **Lyt altid til det, du vil bruge.** Maskinen hører forkert, også når teksten ser rigtig ud.
+
+## Nyt i 1.4
+
+- "Gem og opdatér teksten" i ordbogen viser med det samme, hvad der kan rettes i den åbne udskrift.
+- Ejefald bliver bevaret, så "Nestveds" bliver til "Næstveds".
 
 ## Nyt i 1.3
 
@@ -97,6 +102,12 @@ Hvert punkt siger, hvor det kommer fra:
 
 Listen finder kun en del af fejlene. Ordbogen hjælper ikke selve genkendelsen. Den foreslår rettelser bagefter, og du godkender dem.
 
+## Ordbog
+
+Skriv navne, steder og fagord, ét på hver linje, og tryk "Gem og opdatér teksten". Appen viser de steder, der ligner ordene, og du vælger, hvad der skal rettes. De mest usikre er ikke valgt på forhånd. Alt kan fortrydes på én gang. Originalen bliver ikke ændret.
+
+Appen lytter ikke til optagelsen igen. Den sammenligner kun stavemåder. Er et navn hørt helt forkert, så brug Søg og erstat. Ordbogen gælder også for nye optagelser, hvor forslagene står under "Lyt efter".
+
 ## Genveje
 
 Se dem under Indstillinger. De vigtigste virker, mens du skriver: Esc afspiller og holder pause, Alt+J og Alt+L spoler fem sekunder, og Alt+1-9 vælger taler. På Mac er det ⌥ i stedet for Alt.
@@ -141,7 +152,7 @@ CoRals vilkår forbyder at sprede maskinskabt indhold uden at oplyse, at det er 
 
 ## Test
 
-Prøvet 1. januar 2027 i Chrome på Linux. `tests/test.py` har 101 kontroller, og alle bestod.
+Prøvet 1. januar 2027 i Chrome på Linux. `tests/test.py` har 106 kontroller, og alle bestod.
 
 | Prøvet | Resultat |
 |---|---|
