@@ -13,11 +13,12 @@
 <style>/*%STYLE%*/</style>
 </head>
 <body>
-<header><button id="menu" class="lys" aria-label="Vis menu">☰</button><strong>ORDRET</strong><small>Fra lyd til tekst</small><span id="gemt" role="status"></span><button id="panelv" class="lys" aria-pressed="true" title="Skjul eller vis menuen">Menu</button><button id="panelh" class="lys" aria-pressed="true" title="Skjul eller vis citater og værktøjer">Værktøjer</button><button id="hoved">Vælg fil</button></header>
+<header><button id="menu" class="lys" aria-label="Vis menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><strong>ORDRET</strong><small>Fra lyd til tekst</small><span id="gemt" role="status"></span><button id="panelv" class="lys" aria-pressed="true" title="Skjul eller vis menuen">Menu</button><button id="panelh" class="lys" aria-pressed="true" title="Skjul eller vis citater og værktøjer">Værktøjer</button><button id="hoved">Vælg fil</button></header>
 <div id="hemmeligbar" hidden><b>Fortrolig tilstand: intet gemmes.</b><span>Lukker du fanen, er arbejdet væk.</span><button id="rydnu">Ryd nu</button><button id="hemmeligslut">Slå fra</button></div>
 <div id="msg" role="status" aria-live="polite" hidden></div>
 <div id="krop">
-<nav id="venstre" aria-label="Menu">
+<div id="slor"></div>
+<nav id="venstre" aria-label="Menu"><button id="lukv" class="luk" aria-label="Luk menuen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="tre"><button id="nyt">Nyt interview</button><button id="optagknap">Optag lyd</button><button id="arkiv">Arkiv</button><button id="ordbogknap">Ordbog</button><button id="indst">Indstillinger</button></div>
   <section id="koe" hidden><h3>Kø</h3><div id="koeliste"></div><button id="koestart">Skriv alle ud</button></section>
   <section><label class="tj"><input type="checkbox" id="hemmelig"><span>Fortrolig tilstand<small>Intet bliver gemt, og appen bruger ikke nettet.</small></span></label></section>

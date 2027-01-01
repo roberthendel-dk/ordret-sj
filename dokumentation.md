@@ -1,4 +1,4 @@
-# Dokumentation til ORDRET 1.1
+# Dokumentation til ORDRET 1.2
 
 [Åbn ORDRET](index.html)
 
@@ -14,6 +14,11 @@ Installationen står i [README](README.md).
 6. Tryk "Print/PDF", hvis du kun vil have teksten på papir eller som PDF. Tryk "Eksportér" for Word, undertekster og andre formater.
 
 **Lyt altid til det, du vil bruge.** Maskinen hører forkert, også når teksten ser rigtig ud.
+
+## Nyt i 1.2
+
+- På telefon og små skærme har sidepanelet og menuen et kryds. De kan også lukkes ved at trykke ved siden af.
+- Pilene til fortryd vises rigtigt på iPhone.
 
 ## Nyt i 1.1
 
@@ -125,7 +130,7 @@ CoRals vilkår forbyder at sprede maskinskabt indhold uden at oplyse, at det er 
 - PDF kan ikke vise alle tegn, fx græske og kyrilliske bogstaver. Brug Word til dem.
 - Fremhævning af ord og søgefund kræver en nyere browser.
 - Ældre Safari skal pakke lyden ud først. Det tager ekstra tid og plads.
-- På telefon kan du rette og lytte, men det er ikke prøvet på en rigtig telefon.
+- Appen er åbnet og brugt på en iPhone, men den er ikke testet systematisk på telefon. Brug helst en computer til lange optagelser.
 
 ## Test
 
@@ -147,7 +152,7 @@ Prøvet 1. januar 2027 i Chrome på Linux. `tests/test.py` har 101 kontroller, o
 
 **Delvist prøvet:** WebKitGTK bruger samme motor som Safari. Her virkede udskrift af WAV. De andre formater kunne ikke prøves, fordi testmaskinen mangler lydunderstøttelse. Reserven til ældre Safari er prøvet i Chrome med alle ti formater.
 
-**Ikke prøvet:** Firefox, Edge, rigtig Safari, rigtig mikrofon, telefoner, grafikkort, spontan dansk samtale og den offentliggjorte side på GitHub Pages.
+**Ikke prøvet:** Firefox, Edge, rigtig Safari, rigtig mikrofon, Android, grafikkort, spontan dansk samtale og den offentliggjorte side på GitHub Pages.
 
 ## Opbygning
 
