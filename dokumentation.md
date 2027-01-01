@@ -1,4 +1,4 @@
-# Dokumentation til ORDRET 1.2
+# Dokumentation til ORDRET 1.3
 
 [Åbn ORDRET](index.html)
 
@@ -14,6 +14,13 @@ Installationen står i [README](README.md).
 6. Tryk "Print/PDF", hvis du kun vil have teksten på papir eller som PDF. Tryk "Eksportér" for Word, undertekster og andre formater.
 
 **Lyt altid til det, du vil bruge.** Maskinen hører forkert, også når teksten ser rigtig ud.
+
+## Nyt i 1.3
+
+- Alle menuer har titel og kryds. På telefon kommer de op fra bunden, så man kan se, hvad de hører til.
+- Et tryk mere på den samme knap lukker menuen.
+- Menuen bliver åben, mens du ændrer tekststørrelsen.
+- Dialogerne har også et kryds.
 
 ## Nyt i 1.2
 

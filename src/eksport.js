@@ -55,8 +55,9 @@ async function eksporter(){let p=P;if(!p?.afs.length)return;let v=husk.hent('eks
 /* ---------- Print og hurtig PDF: kun selve teksten, i den udgave og med de tider og navne, der står på skærmen ---------- */
 function printBlokke(p){let v=husk.hent('visning',{tid:1,navn:1}),u=udg=='org'||udg=='ren'?udg:'arb',b=blokke(p,{[u]:1,tider:v.tid,navne:v.navn&&p.afs.some(a=>a.taler),maskin:p.status!=STATUS[4]});if(p.dato)b.splice(1,0,['adv',[dato(p.dato),p.kilde].filter(Boolean).join(' · ')]);return b}
 function fyldPrint(){$('print').innerHTML=P?.afs.length?printBlokke(P).map(([t,x,h])=>t=='h1'||t=='h2'?`<${t}>${esc(x)}</${t}>`:t=='adv'?`<p class="adv">${esc(x)}</p>`:(h?`<p class="hv">${esc(h)}</p>`:'')+`<p>${esc(x)}</p>`).join(''):'<p>Åbn et interview, før du printer.</p>'}
-addEventListener('beforeprint',fyldPrint);addEventListener('afterprint',()=>{$('print').innerHTML='';document.title='ORDRET'});
-const printMenu=k=>menu(k,[['Print teksten',()=>{document.title=filnavn(P.navn);print()}],['Gem teksten som PDF',async()=>{try{gemFil(await tilPdf(printBlokke(P),P.navn),filnavn(P.navn)+'.pdf')}catch(e){besked(fejltekst(e),{bliv:true})}}],['Flere formater …',eksporter]]);
+addEventListener('beforeprint',fyldPrint);/* Safari på iPhone melder færdig, før siden er sendt til print. Derfor bliver teksten liggende lidt */
+let printUr;addEventListener('afterprint',()=>{clearTimeout(printUr);printUr=setTimeout(()=>{$('print').innerHTML='';document.title='ORDRET'},6e4)});
+const printMenu=k=>menu(k,[['Print teksten',()=>{fyldPrint();document.title=filnavn(P.navn);print()}],['Gem teksten som PDF',async()=>{try{gemFil(await tilPdf(printBlokke(P),P.navn),filnavn(P.navn)+'.pdf')}catch(e){besked(fejltekst(e),{bliv:true})}}],['Flere formater …',eksporter]]);
 
 /* ---------- Hele projektet som ZIP, også lyden ---------- */
 const PROJEKTFELTER=[...METAFELTER,'afs','org','ren','citater','talere','overlap','talerforslag','hoert','nejord','antalTalere','fundet','forrige'];

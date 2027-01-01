@@ -1,6 +1,6 @@
 'use strict';
 /* ---------- Små hjælpere ---------- */
-const VERSION='1.2';
+const VERSION='1.3';
 /* Udgaven til tools.roberthendel.dk/SJ/ har den fælles navigation. tools/byg.py sætter klassen sj på siden */
 const SJ=document.body.classList.contains('sj');
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -21,7 +21,7 @@ const husk={hent(k,d){try{let v=localStorage.getItem('ordret-'+k);return v==null
 let beskedUr;
 function besked(t,o={}){let m=$('msg');m.innerHTML='<span></span>';m.firstChild.textContent=t;let r=document.createElement('span');r.className='rk';for(let[n,f]of o.knapper||[]){let b=document.createElement('button');b.textContent=n;b.onclick=()=>{m.hidden=true;f()};r.append(b)}let l=document.createElement('button');l.textContent='Luk';l.onclick=()=>m.hidden=true;r.append(l);m.append(r);m.hidden=false;clearTimeout(beskedUr);if(!o.bliv&&!o.knapper)beskedUr=setTimeout(()=>m.hidden=true,o.ms||6000)}
 /* Dialog. knapper: [[tekst, værdi, klasse]]. Giver værdien, eller null når der lukkes */
-function dialog(html,knapper=[['Luk',null]],klar){return new Promise(ok=>{let d=$('dlg');d.innerHTML='<form method="dialog">'+html+'<div class="rk slut">'+knapper.map(([t,,k],i)=>`<button type="button" data-k="${i}" class="${k||''}">${esc(t)}</button>`).join('')+'</div></form>';let svar=null;
+function dialog(html,knapper=[['Luk',null]],klar){return new Promise(ok=>{let d=$('dlg');d.innerHTML='<form method="dialog"><button type="button" class="kryds" aria-label="Luk"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+html+'<div class="rk slut">'+knapper.map(([t,,k],i)=>`<button type="button" data-k="${i}" class="${k||''}">${esc(t)}</button>`).join('')+'</div></form>';let svar=null;d.querySelector('.kryds').onclick=()=>d.close();
   d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{let v=knapper[b.dataset.k][1];if(typeof v=='function')v=v(d);if(v===false)return;svar=v;d.close()});d.querySelector('form').onsubmit=e=>e.preventDefault();d.onclose=()=>{d.innerHTML='';ok(svar)};d.showModal();klar?.(d)})}
 const spoerg=(titel,tekst,ja,farlig)=>dialog(`<h2>${esc(titel)}</h2><p>${esc(tekst)}</p>`,[['Annullér',null],[ja,true,farlig?'fare':'hoved']]);
 function gemFil(blob,navn){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=navn;a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
