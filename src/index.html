@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="%CSP%">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#231f20">
+<title>ORDRET</title>
+<link rel="icon" href="ikoner/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikoner/ikon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>/*%STYLE%*/</style>
+</head>
+<body>
+<header><button id="menu" class="lys" aria-label="Vis menu">☰</button><strong>ORDRET</strong><small>Fra lyd til tekst</small><span id="gemt" role="status"></span><button id="panelv" class="lys" aria-pressed="true" title="Skjul eller vis menuen">Menu</button><button id="panelh" class="lys" aria-pressed="true" title="Skjul eller vis citater og værktøjer">Værktøjer</button><button id="hoved">Vælg fil</button></header>
+<div id="hemmeligbar" hidden><b>Fortrolig tilstand: intet gemmes.</b><span>Lukker du fanen, er arbejdet væk.</span><button id="rydnu">Ryd nu</button><button id="hemmeligslut">Slå fra</button></div>
+<div id="msg" role="status" aria-live="polite" hidden></div>
+<div id="krop">
+<nav id="venstre" aria-label="Menu">
+  <div class="tre"><button id="nyt">Nyt interview</button><button id="optagknap">Optag lyd</button><button id="arkiv">Arkiv</button><button id="ordbogknap">Ordbog</button><button id="indst">Indstillinger</button></div>
+  <section id="koe" hidden><h3>Kø</h3><div id="koeliste"></div><button id="koestart">Skriv alle ud</button></section>
+  <section><label class="tj"><input type="checkbox" id="hemmelig"><span>Fortrolig tilstand<small>Intet bliver gemt, og appen bruger ikke nettet.</small></span></label></section>
+  <div class="bund"><p id="lokalt">Din lyd og tekst bliver på din computer.</p><p id="version"></p></div>
+</nav>
+<main id="midte"></main>
+<aside id="hoejre" aria-label="Værktøjer"><div id="hfaner" role="tablist"></div><div id="hind" role="tabpanel" tabindex="-1"></div></aside>
+</div>
+<footer id="afspiller" hidden>
+  <canvas id="oversigt" aria-hidden="true"></canvas><canvas id="boelge" role="slider" tabindex="0" aria-label="Sted i lyden" aria-valuemin="0"></canvas>
+  <div class="rk"><span class="rk"><button data-spring="-10" title="Ti sekunder tilbage">−10</button><button data-spring="-5" title="Fem sekunder tilbage">−5</button><button id="spil">Afspil</button><button data-spring="5" title="Fem sekunder frem">+5</button><button data-spring="10" title="Ti sekunder frem">+10</button></span>
+  <span id="ur">0:00 / 0:00</span><button id="sloejfe" aria-pressed="false" title="Gentager det markerede stykke, citatet eller afsnittet">Gentag stykket</button><button id="foelg" aria-pressed="true" title="Teksten følger lyden">Følg lyden</button>
+  <label>Hastighed <input type="range" id="fart" min="0.5" max="2.5" step="0.1" value="1"><output id="farttal">1</output></label><label>Lyd <input type="range" id="styrke" min="0" max="1" step="0.05" value="1"></label></div>
+</footer>
+<audio id="lyd" preload="metadata"></audio>
+<button id="citatknap" class="hoved" hidden>Gem som citat</button>
+<input type="file" id="fil" multiple hidden accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.oga,.opus,.mp4,.mov,.webm">
+<input type="file" id="zipfil" hidden accept=".zip"><input type="file" id="txtfil" hidden accept=".txt">
+<dialog id="dlg"></dialog>
+<noscript>ORDRET kræver, at JavaScript er slået til.</noscript>
+<script src="lib/modeller.js"></script>
+<script>/*%SCRIPT%*/</script>
+</body>
+</html>
